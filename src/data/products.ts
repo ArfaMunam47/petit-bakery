@@ -40,7 +40,7 @@ export interface BakeryItem {
   size?: BakerySize;
 }
 
-export const CATEGORIES: BakeryCategory[] = ["Croissants & Pastries", "Cookies", "Cakes & Desserts", "Biscuits & Small Treats"];
+export const CATEGORIES = ["Croissants & Pastries", "Cookies", "Cakes & Desserts", "Biscuits & Small Treats"] as const satisfies readonly BakeryCategory[];
 
 // Prices for newly introduced treats are suggested demo prices; existing prices remain unchanged.
 export const PASTRIES: BakeryItem[] = [
