@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { motion, useAnimationControls } from "motion/react";
 import { CATEGORIES, fmt, PASTRIES, type BakeryCategory, type BakeryItem } from "@/data/products";
 import { DraggablePastry } from "./DraggablePastry";
+import { Button } from "@/components/ui/button";
 
 interface GlassDisplayProps {
   onGrab: (item: BakeryItem, e: React.PointerEvent) => void;
@@ -29,16 +30,16 @@ export function GlassDisplay({ onGrab, pulse, className, category, onCategoryCha
         </div>
         <div className="absolute inset-x-0 top-[9%] z-[4] flex justify-center gap-1.5 px-3 sm:gap-2">
           {CATEGORIES.map((label) => (
-            <button key={label} type="button" aria-pressed={category === label} onClick={() => onCategoryChange(label)} className={`rounded-full border px-2.5 py-1 font-display text-[11px] font-semibold leading-tight shadow-sm transition sm:px-3 sm:text-[12px] ${category === label ? "border-berry bg-berry text-cream" : "border-blush bg-cream/95 text-berry hover:border-berry/60"}`}>
+            <Button key={label} type="button" size="sm" aria-pressed={category === label} onClick={() => onCategoryChange(label)} className={`h-auto rounded-full border px-2.5 py-1 font-display text-[11px] font-semibold leading-tight shadow-sm sm:px-3 sm:text-[12px] ${category === label ? "border-berry bg-berry text-cream hover:bg-berry-deep" : "border-blush bg-cream/95 text-berry hover:border-berry/60 hover:bg-cream"}`}>
               {label === "Croissants & Pastries" ? "Pastries" : label === "Cakes & Desserts" ? "Cakes" : label === "Biscuits & Small Treats" ? "Biscuits" : label}
-            </button>
+            </Button>
           ))}
         </div>
-        <div className="absolute inset-x-4 bottom-[5%] top-[22%] z-[2] grid grid-cols-3 grid-rows-2 gap-x-1 gap-y-1 sm:inset-x-8 sm:gap-x-3">
+        <div className="absolute inset-x-4 bottom-[5%] top-[22%] z-[2] grid auto-rows-fr grid-cols-3 gap-x-1 gap-y-0 overflow-y-auto sm:inset-x-8 sm:gap-x-3">
           {items.map((item, index) => {
             return (
               <div key={item.id} className="relative z-[2] flex min-w-0 flex-col items-center justify-end">
-                <DraggablePastry item={item} size={item.size === "large" ? 66 : item.size === "small" ? 48 : 58} onGrab={onGrab} />
+                <DraggablePastry item={item} size={item.size === "large" ? 54 : item.size === "small" ? 42 : 50} onGrab={onGrab} />
                 <div className="mt-0.5 max-w-full rounded border border-blush/70 bg-white/95 px-1.5 py-1 text-center shadow-sm">
                   <div className="max-w-[120px] text-balance font-display text-[10px] font-semibold leading-tight text-berry sm:text-[11px]">{item.name}</div>
                   <div className="mt-0.5 text-[9px] leading-none text-cocoa">{fmt(item.price)}</div>

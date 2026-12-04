@@ -79,6 +79,7 @@ function Index() {
   const [category, setCategory] = useState<BakeryCategory>(CATEGORIES[0]);
   const [selectedTreatUid, setSelectedTreatUid] = useState<string | null>(null);
   const [selectedToppingId, setSelectedToppingId] = useState<string | null>(null);
+  const [pourTargetUid, setPourTargetUid] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
 
   const dragRef = useRef<DragState | null>(null);
@@ -209,8 +210,11 @@ function Index() {
     setBoxContents((prev) => prev.map((treat) => treat.uid === uid ? { ...treat, toppingId } : treat));
     setNotice(toppingId ? "Cream added to your treat." : "Cream removed.");
     setSelectedToppingId(null);
+    setSelectedTreatUid(uid);
+    setPourTargetUid(uid);
     setPouringId(toppingId);
     window.setTimeout(() => setPouringId(null), 800);
+    window.setTimeout(() => setPourTargetUid(null), 800);
   }, []);
 
   const handlePour = useCallback((topping: BakeryItem) => {
@@ -218,9 +222,13 @@ function Index() {
       setNotice("Add a pastry to your box before choosing a cream.");
       return;
     }
+    if (selectedTreatUid) {
+      applyTopping(selectedTreatUid, topping.id);
+      return;
+    }
     setSelectedToppingId(topping.id);
-    setNotice(selectedTreatUid ? "Choose the highlighted treat again to add this cream." : "Now choose a treat in your box for this cream.");
-  }, [boxContents.length, selectedTreatUid]);
+    setNotice("Now choose a treat in your box for this cream.");
+  }, [applyTopping, boxContents.length, selectedTreatUid]);
 
   const selectTreat = useCallback((uid: string) => {
     setSelectedTreatUid(uid);
@@ -248,10 +256,15 @@ function Index() {
     if (line) setBoxContents((prev) => prev.filter((treat) => !(treat.productId === line.item.id && (treat.toppingId ?? null) === (line.topping?.id ?? null))));
   }, [boxContents]);
 
-  const removeTreat = useCallback((uid: string) => setBoxContents((prev) => prev.filter((treat) => treat.uid !== uid)), []);
+  const removeTreat = useCallback((uid: string) => {
+    setBoxContents((prev) => prev.filter((treat) => treat.uid !== uid));
+    setSelectedTreatUid((selected) => selected === uid ? null : selected);
+    setSelectedToppingId(null);
+  }, []);
+  const removeTopping = useCallback((uid: string) => applyTopping(uid, null), [applyTopping]);
   const handleTreatDrop = useCallback((uid: string, x: number, y: number) => {
-    if (x < 0 && y < 0) applyTopping(uid, null);
-    else if (selectedToppingId) applyTopping(uid, selectedToppingId);
+    if (selectedToppingId) applyTopping(uid, selectedToppingId);
+    else if (x < 0 && y < 0) applyTopping(uid, null);
   }, [applyTopping, selectedToppingId]);
 
   const pulseCase = useCallback(() => setPulse((p) => p + 1), []);
@@ -296,6 +309,8 @@ function Index() {
           <GlassDisplay
             onGrab={handleGrab}
             pulse={pulse}
+            category={category}
+            onCategoryChange={setCategory}
             className="h-[52vh] min-h-[360px] w-full max-w-[720px] lg:h-[46vh] lg:min-h-[400px]"
           />
 
@@ -305,18 +320,27 @@ function Index() {
               contents={boxContents}
               highlighted={drag?.over ?? false}
               dragActive={!!drag && drag.moved}
+              onRemove={removeTreat}
+              onRemoveTopping={removeTopping}
+              pourTargetUid={pourTargetUid}
+              pouringItem={selectedToppingId ? ALL_ITEMS[selectedToppingId] ?? null : pouringId ? ALL_ITEMS[pouringId] ?? null : null}
+              onTreatDrop={handleTreatDrop}
+              selectedUid={selectedTreatUid}
+              onSelectTreat={selectTreat}
             />
+            <div className="flex min-h-5 items-center justify-center gap-2 text-center">
+              <span className="font-display text-sm text-berry/80">{count} / {BOX_TREAT_CAPACITY} treats · {fmt(total)}</span>
+              {selectedToppingId && <span className="rounded-full bg-butter/80 px-2 py-0.5 text-[11px] font-medium text-cocoa">{ALL_ITEMS[selectedToppingId]?.name} selected</span>}
+            </div>
+            {notice && <p role="status" aria-live="polite" className="max-w-[360px] text-center text-xs text-berry">{notice}</p>}
             <div className="flex items-center gap-3">
-              <span className="rounded-full border border-blush bg-cream/90 px-4 py-1.5 font-display text-base font-semibold text-berry shadow-sm">
-                {count} / {fmt(total)}
-              </span>
-              <button
+              <Button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="rounded-full bg-berry px-5 py-2 font-display text-base font-semibold text-cream shadow-md transition hover:bg-berry-deep active:scale-95"
+                className="h-auto rounded-full bg-berry px-5 py-2 font-display text-base font-semibold text-cream shadow-md hover:bg-berry-deep"
               >
                 Checkout ↗
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -351,7 +375,7 @@ function Index() {
           <p className="hidden font-display text-sm italic text-berry/70 lg:block">
             Pour a little extra…
           </p>
-          <TeapotCollection onPour={handlePour} pouringId={pouringId} />
+          <TeapotCollection onPour={handlePour} pouringId={pouringId} selectedToppingId={selectedToppingId} />
         </aside>
       </main>
 
@@ -411,8 +435,10 @@ function Index() {
         onChangeQty={changeQty}
         onRemove={removeLine}
         onOrderDemo={() => {
-          setCart([]);
           setBoxContents([]);
+          setSelectedTreatUid(null);
+          setSelectedToppingId(null);
+          setNotice("");
         }}
         pickupTime={pickup}
       />

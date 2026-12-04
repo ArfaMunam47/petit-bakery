@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, type MotionProps } from "motion/react";
-import { forwardRef } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { ALL_ITEMS, type BakeryItem } from "@/data/products";
 import { cn } from "@/lib/utils";
@@ -22,8 +22,38 @@ interface BakeryBoxProps extends MotionProps {
 export const BakeryBox = forwardRef<HTMLDivElement, BakeryBoxProps>(function BakeryBox(
   { contents, highlighted, dragActive, onRemove, onRemoveTopping, pourTargetUid, pouringItem, onTreatDrop, selectedUid, onSelectTreat, ...motionProps }, ref,
 ) {
+  const boxNodeRef = useRef<HTMLDivElement>(null);
+  const dragCandidate = useRef<{ uid: string; x: number; y: number } | null>(null);
+  const assignRef = (node: HTMLDivElement | null) => {
+    boxNodeRef.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
+
+  useEffect(() => {
+    const finishDrag = (event: PointerEvent) => {
+      const candidate = dragCandidate.current;
+      dragCandidate.current = null;
+      const box = boxNodeRef.current;
+      if (!candidate || !box || Math.hypot(event.clientX - candidate.x, event.clientY - candidate.y) < 28) return;
+      const bounds = box.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onRemove(candidate.uid);
+    };
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", finishDrag);
+    return () => {
+      window.removeEventListener("pointerup", finishDrag);
+      window.removeEventListener("pointercancel", finishDrag);
+    };
+  }, [onRemove]);
+
   return (
-    <motion.div ref={ref} className="relative h-[230px] w-[min(88vw,360px)] select-none sm:h-[250px] sm:w-[380px]" animate={{ scale: highlighted ? 1.035 : 1, y: highlighted ? -3 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 20 }} {...motionProps}>
+    <motion.div ref={assignRef} onPointerDownCapture={(event) => {
+      if (!(event.target instanceof Element) || event.target.closest("button")) return;
+      const tile = event.target.closest<HTMLElement>("[data-treat-uid]");
+      const uid = tile?.dataset["treatUid"];
+      if (uid) dragCandidate.current = { uid, x: event.clientX, y: event.clientY };
+    }} className="relative h-[230px] w-[min(88vw,360px)] select-none sm:h-[250px] sm:w-[380px]" animate={{ scale: highlighted ? 1.035 : 1, y: highlighted ? -3 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 20 }} {...motionProps}>
       <div className="absolute -top-12 left-1/2 h-[88px] w-[84%] origin-bottom -translate-x-1/2 -rotate-3 rounded-lg border-[3px] border-berry-deep/40 bg-reg-pink-deep shadow-[0_10px_18px_-8px_oklch(0.348_0.095_351.1_/_0.5)]">
         <div className="flex h-full items-center justify-center"><span className="font-display text-lg italic text-cream/85">Butter &amp; Days</span></div>
       </div>
