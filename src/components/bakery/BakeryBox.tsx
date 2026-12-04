@@ -11,6 +11,7 @@ interface BakeryBoxProps extends MotionProps {
   highlighted: boolean;
   dragActive: boolean;
   onRemove: (uid: string) => void;
+  onRemoveTopping: (uid: string) => void;
   pourTargetUid: string | null;
   pouringItem: BakeryItem | null;
   onTreatDrop?: (uid: string, x: number, y: number) => void;
@@ -19,7 +20,7 @@ interface BakeryBoxProps extends MotionProps {
 }
 
 export const BakeryBox = forwardRef<HTMLDivElement, BakeryBoxProps>(function BakeryBox(
-  { contents, highlighted, dragActive, onRemove, pourTargetUid, pouringItem, onTreatDrop, selectedUid, onSelectTreat, ...motionProps }, ref,
+  { contents, highlighted, dragActive, onRemove, onRemoveTopping, pourTargetUid, pouringItem, onTreatDrop, selectedUid, onSelectTreat, ...motionProps }, ref,
 ) {
   return (
     <motion.div ref={ref} className="relative h-[230px] w-[min(88vw,360px)] select-none sm:h-[250px] sm:w-[380px]" animate={{ scale: highlighted ? 1.035 : 1, y: highlighted ? -3 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 20 }} {...motionProps}>

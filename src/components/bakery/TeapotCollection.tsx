@@ -5,14 +5,13 @@ import { Button } from "@/components/ui/button";
 interface TeapotCollectionProps {
   onPour: (topping: BakeryItem) => void;
   pouringId: string | null;
-  hasTreats: boolean;
   selectedToppingId: string | null;
 }
 
 /**
  * Three pastel pour-jugs — click one and it tips a topping into your box.
  */
-export function TeapotCollection({ onPour, pouringId, hasTreats, selectedToppingId }: TeapotCollectionProps) {
+export function TeapotCollection({ onPour, pouringId, selectedToppingId }: TeapotCollectionProps) {
   return (
     <div className="flex items-end justify-center gap-2 lg:gap-3 sm:gap-4">
       {TOPPINGS.map((t) => (
@@ -22,8 +21,7 @@ export function TeapotCollection({ onPour, pouringId, hasTreats, selectedTopping
           aria-label={`Pour ${t.name} into your box (+${fmt(t.price)})`}
           aria-pressed={selectedToppingId === t.id}
           onPointerDown={() => onPour(t)}
-          onClick={() => onPour(t)}
-          disabled={!hasTreats}
+          onClick={(event) => { if (event.detail === 0) onPour(t); }}
           className={`group flex h-auto w-[72px] flex-col items-center whitespace-normal bg-transparent p-0 shadow-none hover:bg-transparent sm:w-[92px] lg:w-[84px] ${selectedToppingId === t.id ? "rounded-lg ring-2 ring-berry" : ""}`}
         >
           <motion.img
