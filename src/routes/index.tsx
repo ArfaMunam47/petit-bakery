@@ -298,23 +298,21 @@ function Index() {
         onContact={focusContact}
       />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-1 flex-col gap-5 px-4 pb-8 pt-[84px] lg:flex-row lg:items-stretch lg:gap-2 lg:px-8">
-        {/* Left column: vintage cash register */}
-        <aside className="order-3 flex items-end justify-center lg:order-1 lg:w-[19%] lg:flex-col lg:justify-end lg:pb-12">
-          <CashRegister total={total} count={count} />
-        </aside>
+      <main className="relative z-10 mx-auto w-full max-w-[1500px] flex-1 px-4 pb-6 pt-[76px] sm:px-6 lg:px-8">
+        <GlassDisplay
+          onGrab={handleGrab}
+          pulse={pulse}
+          category={category}
+          onCategoryChange={setCategory}
+          className="mx-auto h-[255px] w-full max-w-[1240px] sm:h-[310px] lg:h-[350px]"
+        />
 
-        {/* Center column: the case, your box, checkout, preorder */}
-        <section className="order-1 flex min-w-0 flex-1 flex-col items-center">
-          <GlassDisplay
-            onGrab={handleGrab}
-            pulse={pulse}
-            category={category}
-            onCategoryChange={setCategory}
-            className="h-[52vh] min-h-[360px] w-full max-w-[720px] lg:h-[46vh] lg:min-h-[400px]"
-          />
+        <div className="mx-auto mt-4 grid w-full max-w-[1260px] grid-cols-[minmax(82px,0.68fr)_minmax(0,2fr)_minmax(120px,0.94fr)] items-center gap-1 sm:mt-5 sm:gap-4 lg:gap-8">
+          <aside className="flex min-w-0 items-center justify-center">
+            <CashRegister total={total} count={count} />
+          </aside>
 
-          <div className="mt-5 flex flex-col items-center gap-2.5 lg:mt-6">
+          <section className="flex min-w-0 flex-col items-center gap-1.5">
             <BakeryBox
               ref={boxRef}
               contents={boxContents}
@@ -328,55 +326,42 @@ function Index() {
               selectedUid={selectedTreatUid}
               onSelectTreat={selectTreat}
             />
-            <div className="flex min-h-5 items-center justify-center gap-2 text-center">
-              <span className="font-display text-sm text-berry/80">{count} / {BOX_TREAT_CAPACITY} treats · {fmt(total)}</span>
-              {selectedToppingId && <span className="rounded-full bg-butter/80 px-2 py-0.5 text-[11px] font-medium text-cocoa">{ALL_ITEMS[selectedToppingId]?.name} selected</span>}
+            <div className="flex min-h-5 flex-wrap items-center justify-center gap-1.5 text-center">
+              <span className="font-display text-xs text-berry/80 sm:text-sm">{count} / {BOX_TREAT_CAPACITY} · {fmt(total)}</span>
+              {selectedToppingId && <span className="rounded-full bg-butter/80 px-2 py-0.5 text-[10px] font-medium text-cocoa">{ALL_ITEMS[selectedToppingId]?.name}</span>}
             </div>
-            {notice && <p role="status" aria-live="polite" className="max-w-[360px] text-center text-xs text-berry">{notice}</p>}
-            <div className="flex items-center gap-3">
-              <Button
-                type="button"
-                onClick={() => setModalOpen(true)}
-                className="h-auto rounded-full bg-berry px-5 py-2 font-display text-base font-semibold text-cream shadow-md hover:bg-berry-deep"
-              >
-                Checkout ↗
-              </Button>
-            </div>
-          </div>
-
-          {/* Preorder / contact strip */}
-          <form
-            onSubmit={submitPreorder}
-            className="mt-5 flex w-[min(100%,470px)] items-center gap-2 rounded-full border border-blush/70 bg-cream/90 py-1.5 pl-5 pr-1.5 shadow-md lg:mb-4 lg:mt-auto"
-          >
-            <input
-              ref={contactRef}
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Ask about our first bake…"
-              aria-label="Your email for preorders"
-              className="min-w-0 flex-1 bg-transparent text-sm text-berry placeholder:text-cocoa/50 focus:outline-none"
-            />
-            <button
-              type="submit"
-              className={cn(
-                "shrink-0 rounded-full px-4 py-2 text-sm font-semibold shadow transition active:scale-95",
-                preorderSent ? "bg-berry-deep text-cream" : "bg-berry text-cream hover:bg-berry-deep",
-              )}
+            {notice && <p role="status" aria-live="polite" className="max-w-[360px] text-center text-[10px] leading-tight text-berry sm:text-xs">{notice}</p>}
+            <Button
+              type="button"
+              onClick={() => setModalOpen(true)}
+              className="h-auto rounded-full bg-berry px-4 py-1.5 font-display text-sm font-semibold text-cream shadow-md hover:bg-berry-deep sm:px-5 sm:py-2 sm:text-base"
             >
-              {preorderSent ? "Sent ♥" : "Preorder ↗"}
-            </button>
-          </form>
-        </section>
+              Checkout ↗
+            </Button>
+          </section>
 
-        {/* Right column: the topping jugs */}
-        <aside className="order-2 flex flex-col items-center justify-center gap-3 lg:order-3 lg:w-[19%] lg:justify-end lg:pb-12">
-          <p className="hidden font-display text-sm italic text-berry/70 lg:block">
-            Pour a little extra…
-          </p>
-          <TeapotCollection onPour={handlePour} pouringId={pouringId} selectedToppingId={selectedToppingId} />
-        </aside>
+          <aside className="flex min-w-0 flex-col items-center justify-center">
+            <TeapotCollection onPour={handlePour} pouringId={pouringId} selectedToppingId={selectedToppingId} />
+          </aside>
+        </div>
+
+        <form
+          onSubmit={submitPreorder}
+          className="mx-auto mt-4 flex w-[min(100%,470px)] items-center gap-2 rounded-full border border-blush/70 bg-cream/90 py-1 pl-4 pr-1 shadow-md sm:mt-5 sm:py-1.5 sm:pl-5 sm:pr-1.5"
+        >
+          <input
+            ref={contactRef}
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Ask about our first bake…"
+            aria-label="Your email for preorders"
+            className="min-w-0 flex-1 bg-transparent text-xs text-berry placeholder:text-cocoa/50 focus:outline-none sm:text-sm"
+          />
+          <Button type="submit" className={cn("h-auto shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold shadow sm:px-4 sm:py-2 sm:text-sm", preorderSent ? "bg-berry-deep text-cream" : "bg-berry text-cream hover:bg-berry-deep")}>
+            {preorderSent ? "Sent ♥" : "Preorder ↗"}
+          </Button>
+        </form>
       </main>
 
       {/* Dragged pastry ghost following the cursor */}
