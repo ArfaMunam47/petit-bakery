@@ -287,7 +287,7 @@ function Index() {
   return (
     <div className="scene-wall relative flex min-h-[100dvh] w-full flex-col select-none overflow-x-clip">
       {/* Backdrop layers */}
-      <div className="scene-floor absolute inset-x-0 bottom-0 top-[64%] hidden lg:block" aria-hidden />
+      <div className="scene-floor absolute inset-x-0 bottom-0 top-[24rem] hidden lg:block" aria-hidden />
       <div className="wainscot absolute bottom-0 right-0 top-0 hidden w-[6.5%] lg:block" aria-hidden />
 
       <BakeryHeader
@@ -298,16 +298,16 @@ function Index() {
         onContact={focusContact}
       />
 
-      <main className="relative z-10 mx-auto w-full max-w-[1500px] flex-1 px-4 pb-6 pt-[76px] sm:px-6 lg:px-8">
+      <main className="relative z-10 mx-auto w-full max-w-[1500px] flex-1 px-4 pb-6 pt-[66px] sm:px-6 lg:px-8">
         <GlassDisplay
           onGrab={handleGrab}
           pulse={pulse}
           category={category}
           onCategoryChange={setCategory}
-          className="mx-auto h-[255px] w-full max-w-[1240px] sm:h-[310px] lg:h-[350px]"
+          className="mx-auto h-[225px] w-full max-w-[1240px] md:h-[310px] lg:h-[350px]"
         />
 
-        <div className="mx-auto mt-4 grid w-full max-w-[1260px] grid-cols-[minmax(82px,0.68fr)_minmax(0,2fr)_minmax(120px,0.94fr)] items-center gap-1 sm:mt-5 sm:gap-4 lg:gap-8">
+        <div className="mx-auto mt-2 grid w-full max-w-[1260px] grid-cols-[minmax(82px,0.68fr)_minmax(0,2fr)_minmax(120px,0.94fr)] items-center gap-1 max-[480px]:grid-cols-1 sm:mt-5 sm:gap-4 lg:gap-8">
           <aside className="flex min-w-0 items-center justify-center">
             <CashRegister total={total} count={count} />
           </aside>

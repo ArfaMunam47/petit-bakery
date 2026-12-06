@@ -44,7 +44,7 @@ export function GlassDisplay({ onGrab, pulse, className, category, onCategoryCha
                 <div className="relative flex w-full flex-col items-center justify-end">
                   <div className="case-plate absolute bottom-0 z-[0] h-[8px] w-[68px] max-w-full rounded-[50%]" />
                   <div className="relative z-[1] mb-1">
-                    <DraggablePastry item={item} size={item.size === "large" ? 54 : item.size === "small" ? 42 : 50} onGrab={onGrab} />
+                    <DraggablePastry item={item} size={manyRows ? item.size === "large" ? 42 : item.size === "small" ? 34 : 38 : item.size === "large" ? 58 : item.size === "small" ? 46 : 52} onGrab={onGrab} />
                   </div>
                 </div>
               </div>

@@ -22,7 +22,7 @@ export function TeapotCollection({ onPour, pouringId, selectedToppingId }: Teapo
           aria-pressed={selectedToppingId === t.id}
           onPointerDown={() => onPour(t)}
           onClick={(event) => { if (event.detail === 0) onPour(t); }}
-          className={`group flex h-auto w-[42px] flex-col items-center whitespace-normal bg-transparent p-0 shadow-none hover:bg-transparent sm:w-[66px] lg:w-[84px] ${selectedToppingId === t.id ? "rounded-lg ring-2 ring-berry" : ""}`}
+          className={`group flex h-auto w-[42px] flex-col items-center whitespace-normal bg-transparent p-0 shadow-none hover:bg-transparent md:w-[66px] lg:w-[84px] ${selectedToppingId === t.id ? "rounded-lg ring-2 ring-berry" : ""}`}
         >
           <motion.img
             src={t.image}
@@ -38,13 +38,13 @@ export function TeapotCollection({ onPour, pouringId, selectedToppingId }: Teapo
                 : { type: "spring", stiffness: 220, damping: 15 }
             }
             whileHover={{ y: -5, scale: 1.08 }}
-            className="h-[44px] w-[44px] cursor-pointer object-contain drop-shadow-[0_6px_10px_var(--berry)] sm:h-[66px] sm:w-[66px] lg:h-[84px] lg:w-[84px]"
+            className="h-[44px] w-[44px] cursor-pointer object-contain drop-shadow-[0_6px_10px_var(--berry)] md:h-[66px] md:w-[66px] lg:h-[84px] lg:w-[84px]"
           />
-          <span className="mt-1 rounded border border-blush/70 bg-cream/95 px-1 py-0.5 text-center shadow-sm transition-colors group-hover:border-berry/40 sm:mt-1.5 sm:rounded-full sm:px-2 sm:py-1">
-            <span className="block text-balance font-display text-[8px] font-semibold leading-tight text-berry sm:whitespace-nowrap sm:text-[11px] lg:text-[12px]">
+          <span className="mt-1 rounded border border-blush/70 bg-cream/95 px-1 py-0.5 text-center shadow-sm transition-colors group-hover:border-berry/40 md:mt-1.5 md:rounded-full md:px-2 md:py-1">
+            <span className="block text-balance font-display text-[8px] font-semibold leading-tight text-berry md:whitespace-nowrap md:text-[11px] lg:text-[12px]">
               {t.name}
             </span>
-            <span className="block text-[8px] leading-tight text-cocoa sm:text-[10px]">+{fmt(t.price)}</span>
+            <span className="block text-[8px] leading-tight text-cocoa md:text-[10px]">+{fmt(t.price)}</span>
           </span>
         </Button>
       ))}

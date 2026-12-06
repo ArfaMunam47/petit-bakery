@@ -6,7 +6,7 @@ export function CashRegister({ total, count }: { total: number; count: number })
   return (
     <div className="relative w-[200px] max-w-full select-none sm:w-[220px]">
       <div className="register-display relative z-[2] mx-auto w-[88%] rounded-t-xl border-[3px] border-berry-deep/50 px-3 pb-2.5 pt-1.5">
-        <div className="flex items-center justify-between text-[8px] font-medium uppercase text-cream/65"><span>Butter &amp; Days</span><span>{count} {count === 1 ? "treat" : "treats"}</span></div>
+        <div className="flex items-center justify-between gap-1 whitespace-nowrap text-[7px] font-medium uppercase text-cream/65"><span>Butter</span><span>{count} pc</span></div>
         <motion.div key={total.toFixed(2)} initial={{ y: 6, opacity: 0.35 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 320, damping: 20 }} className="mt-1 text-right font-mono text-[28px] font-semibold tabular-nums leading-none text-cream">{fmt(total)}</motion.div>
       </div>
       <div className="relative z-[1] -mt-1 rounded-2xl bg-reg-pink px-4 pb-4 pt-5 shadow-[0_18px_30px_-10px_oklch(0.348_0.095_351.1_/_0.4)] ring-1 ring-berry/15" aria-label="Vintage cash register">
