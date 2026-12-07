@@ -39,11 +39,11 @@ export const BakeryBox = forwardRef<HTMLDivElement, BakeryBoxProps>(function Bak
       const bounds = box.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onRemove(candidate.uid);
     };
-    window.addEventListener("pointerup", finishDrag);
-    window.addEventListener("pointercancel", finishDrag);
+    document.addEventListener("pointerup", finishDrag, true);
+    document.addEventListener("pointercancel", finishDrag, true);
     return () => {
-      window.removeEventListener("pointerup", finishDrag);
-      window.removeEventListener("pointercancel", finishDrag);
+      document.removeEventListener("pointerup", finishDrag, true);
+      document.removeEventListener("pointercancel", finishDrag, true);
     };
   }, [onRemove]);
 
@@ -70,8 +70,8 @@ export const BakeryBox = forwardRef<HTMLDivElement, BakeryBoxProps>(function Bak
                 <motion.div key={treat.uid} data-treat-uid={treat.uid} onClick={() => onSelectTreat(treat.uid)} onPointerUp={(e) => { if (pouringItem) onTreatDrop?.(treat.uid, e.clientX, e.clientY); }} className={cn("group relative flex min-w-0 items-center justify-center", (pourTargetUid === treat.uid || selectedUid === treat.uid) && "rounded-md bg-butter/80 ring-2 ring-berry/60")} initial={{ opacity: 0, scale: 0.5, y: -25 }} animate={{ opacity: 1, scale: pourTargetUid === treat.uid ? 1.06 : 1, y: 0 }} exit={{ opacity: 0, scale: 0.5 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}>
                   <img src={item.image} alt={item.name} width={1024} height={1024} className={cn("pointer-events-none object-contain drop-shadow-[0_5px_6px_oklch(0.348_0.095_351.1_/_0.3)]", dimensions)} />
                   {topping && <div title={topping.name} className={`pointer-events-none absolute right-[17%] top-[17%] z-[4] flex -rotate-12 gap-0.5 ${topping.id === "cloud-cream" ? "text-cream" : topping.id === "chocolate-silk" ? "text-cocoa" : "text-butter"}`}><span className="h-5 w-1 rounded-full bg-current" /><span className="mt-1 h-4 w-1 rounded-full bg-current" /><span className="h-3 w-1 rounded-full bg-current" /></div>}
-                  {topping ? <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${topping.name} from ${item.name}`} onClick={(event) => { event.stopPropagation(); onRemoveTopping(treat.uid); }} className="absolute left-0 top-0 z-[6] h-6 w-6 rounded-full bg-cream/95 text-berry opacity-0 shadow group-hover:opacity-100 focus-visible:opacity-100"><X className="h-3 w-3" /></Button> : null}
-                  <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${item.name} from your box`} onClick={(event) => { event.stopPropagation(); onRemove(treat.uid); }} className="absolute right-0 top-0 z-[6] h-6 w-6 rounded-full bg-cream/95 text-berry opacity-0 shadow group-hover:opacity-100 focus-visible:opacity-100"><X className="h-3 w-3" /></Button>
+                  {topping ? <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${topping.name} from ${item.name}`} onClick={(event) => { event.stopPropagation(); onRemoveTopping(treat.uid); }} className="absolute left-0 top-0 z-[6] h-6 w-6 rounded-full bg-cream/95 text-berry opacity-100 shadow md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"><X className="h-3 w-3" /></Button> : null}
+                  <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${item.name} from your box`} onClick={(event) => { event.stopPropagation(); onRemove(treat.uid); }} className="absolute right-0 top-0 z-[6] h-6 w-6 rounded-full bg-cream/95 text-berry opacity-100 shadow md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"><X className="h-3 w-3" /></Button>
                   {pourTargetUid === treat.uid && pouringItem && <motion.span className="pointer-events-none absolute -top-2 z-10 h-5 w-1 rounded-full bg-butter" initial={{ height: 0, opacity: 0 }} animate={{ height: 24, opacity: [0, 1, 0.5] }} transition={{ duration: 0.6 }} />}
                   <span className="sr-only">Treat {index + 1}</span>
                 </motion.div>

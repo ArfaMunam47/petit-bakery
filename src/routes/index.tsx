@@ -80,11 +80,14 @@ function Index() {
   const [selectedTreatUid, setSelectedTreatUid] = useState<string | null>(null);
   const [selectedToppingId, setSelectedToppingId] = useState<string | null>(null);
   const [pourTargetUid, setPourTargetUid] = useState<string | null>(null);
+  const [pourDragActive, setPourDragActive] = useState(false);
   const [notice, setNotice] = useState("");
 
   const dragRef = useRef<DragState | null>(null);
   const ghostX = useMotionValue(0);
   const ghostY = useMotionValue(0);
+  const pourX = useMotionValue(0);
+  const pourY = useMotionValue(0);
   const boxRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLInputElement>(null);
   const completedFlights = useRef<Set<string>>(new Set());
@@ -205,6 +208,26 @@ function Index() {
     };
   }, [dragActive, ghostX, ghostY, startFlight, endDrag]);
 
+  useEffect(() => {
+    if (!pourDragActive) return;
+    const move = (event: PointerEvent) => {
+      pourX.set(event.clientX);
+      pourY.set(event.clientY);
+    };
+    const finish = () => {
+      setPourDragActive(false);
+      setPouringId(null);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+    };
+  }, [pourDragActive, pourX, pourY]);
+
   const applyTopping = useCallback((uid: string, toppingId: string | null) => {
     if (toppingId && !ALL_ITEMS[toppingId]) return;
     setBoxContents((prev) => prev.map((treat) => treat.uid === uid ? { ...treat, toppingId } : treat));
@@ -217,7 +240,7 @@ function Index() {
     window.setTimeout(() => setPourTargetUid(null), 800);
   }, []);
 
-  const handlePour = useCallback((topping: BakeryItem) => {
+  const handlePour = useCallback((topping: BakeryItem, event: React.PointerEvent<HTMLButtonElement> | React.MouseEvent<HTMLButtonElement>) => {
     if (!boxContents.length) {
       setNotice("Add a pastry to your box before choosing a cream.");
       return;
@@ -228,7 +251,13 @@ function Index() {
     }
     setSelectedToppingId(topping.id);
     setNotice("Now choose a treat in your box for this cream.");
-  }, [applyTopping, boxContents.length, selectedTreatUid]);
+    if (event.type === "pointerdown") {
+      pourX.set(event.clientX);
+      pourY.set(event.clientY);
+      setPouringId(topping.id);
+      setPourDragActive(true);
+    }
+  }, [applyTopping, boxContents.length, pourX, pourY, selectedTreatUid]);
 
   const selectTreat = useCallback((uid: string) => {
     setSelectedTreatUid(uid);
@@ -388,6 +417,20 @@ function Index() {
               drag.returning ? "opacity-90" : "rotate-6 scale-110",
             )}
           />
+        </motion.div>
+      )}
+
+      {pourDragActive && selectedToppingId && (
+        <motion.div className="pointer-events-none fixed left-0 top-0 z-[90]" style={{ x: pourX, y: pourY }}>
+          <img
+            src={ALL_ITEMS[selectedToppingId]?.image ?? ""}
+            alt=""
+            width={1024}
+            height={1024}
+            draggable={false}
+            className="w-16 -translate-x-1/2 -translate-y-1/2 rotate-[-18deg] object-contain drop-shadow-lg sm:w-20"
+          />
+          <motion.span className="absolute left-1/2 top-1/2 h-8 w-1 -translate-x-1/2 rounded-full bg-butter/90" initial={{ scaleY: 0.4, opacity: 0.4 }} animate={{ scaleY: [0.4, 1, 0.6], opacity: [0.4, 0.9, 0.5] }} transition={{ repeat: Infinity, duration: 0.45 }} />
         </motion.div>
       )}
 

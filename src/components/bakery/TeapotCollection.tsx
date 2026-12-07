@@ -3,7 +3,7 @@ import { fmt, TOPPINGS, type BakeryItem } from "@/data/products";
 import { Button } from "@/components/ui/button";
 
 interface TeapotCollectionProps {
-  onPour: (topping: BakeryItem) => void;
+  onPour: (topping: BakeryItem, event: React.PointerEvent<HTMLButtonElement> | React.MouseEvent<HTMLButtonElement>) => void;
   pouringId: string | null;
   selectedToppingId: string | null;
 }
@@ -20,8 +20,8 @@ export function TeapotCollection({ onPour, pouringId, selectedToppingId }: Teapo
           type="button"
           aria-label={`Pour ${t.name} into your box (+${fmt(t.price)})`}
           aria-pressed={selectedToppingId === t.id}
-          onPointerDown={() => onPour(t)}
-          onClick={(event) => { if (event.detail === 0) onPour(t); }}
+          onPointerDown={(event) => onPour(t, event)}
+          onClick={(event) => { if (event.detail === 0) onPour(t, event); }}
           className={`group flex h-auto w-[42px] flex-col items-center whitespace-normal bg-transparent p-0 shadow-none hover:bg-transparent md:w-[66px] lg:w-[84px] ${selectedToppingId === t.id ? "rounded-lg ring-2 ring-berry" : ""}`}
         >
           <motion.img
