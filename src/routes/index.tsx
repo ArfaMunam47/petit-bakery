@@ -336,12 +336,12 @@ function Index() {
           className="mx-auto h-[225px] w-full max-w-[1240px] md:h-[310px] lg:h-[350px]"
         />
 
-        <div className="mx-auto mt-2 grid w-full max-w-[1260px] grid-cols-[minmax(82px,0.68fr)_minmax(0,2fr)_minmax(120px,0.94fr)] items-center gap-1 max-[480px]:grid-cols-1 sm:mt-5 sm:gap-4 lg:gap-8">
-          <aside className="flex min-w-0 items-center justify-center">
+        <div className="mx-auto mt-2 grid w-full max-w-[1260px] grid-cols-[100px_minmax(0,1fr)_150px] items-center gap-1 max-[480px]:grid-cols-2 max-[480px]:gap-y-12 sm:mt-5 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.4fr)_minmax(0,0.9fr)] md:gap-4 lg:gap-8">
+          <aside className="flex min-w-0 items-center justify-center max-[480px]:order-1">
             <CashRegister total={total} count={count} />
           </aside>
 
-          <section className="flex min-w-0 flex-col items-center gap-1.5">
+          <section className="flex min-w-0 flex-col items-center gap-1.5 max-[480px]:order-3 max-[480px]:col-span-2">
             <BakeryBox
               ref={boxRef}
               contents={boxContents}
@@ -369,7 +369,7 @@ function Index() {
             </Button>
           </section>
 
-          <aside className="flex min-w-0 flex-col items-center justify-center">
+          <aside className="flex min-w-0 flex-col items-center justify-center max-[480px]:order-2">
             <TeapotCollection onPour={handlePour} pouringId={pouringId} selectedToppingId={selectedToppingId} />
           </aside>
         </div>

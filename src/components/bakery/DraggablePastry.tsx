@@ -40,9 +40,6 @@ export function DraggablePastry({ item, size = 84, onGrab }: DraggablePastryProp
         <div className="whitespace-nowrap font-display text-[13px] font-semibold leading-tight text-berry">
           {item.name} · {fmt(item.price)}
         </div>
-        <div className="whitespace-nowrap text-[10px] leading-tight text-cocoa/80">
-          Drag me to your bag
-        </div>
       </div>
     </div>
   );

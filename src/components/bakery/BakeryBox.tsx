@@ -49,7 +49,7 @@ export const BakeryBox = forwardRef<HTMLDivElement, BakeryBoxProps>(function Bak
 
   return (
     <motion.div ref={assignRef} data-testid="bakery-box" onPointerDownCapture={(event) => {
-      if (!(event.target instanceof Element) || event.target.closest("button")) return;
+      if (!(event.target instanceof Element)) return;
       const tile = event.target.closest<HTMLElement>("[data-treat-uid]");
       const uid = tile?.dataset["treatUid"];
       if (uid) dragCandidate.current = { uid, x: event.clientX, y: event.clientY };

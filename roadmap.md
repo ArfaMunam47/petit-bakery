@@ -1,4 +1,4 @@
-- [ ] Match the second uploaded styling video more closely across the bakery scene.
-- [ ] Expand the menu to 18+ distinct image-backed pastries across four filters.
-- [ ] Organize box pieces, support removal and capacity feedback, and apply toppings to individual treats.
-- [ ] Keep register and demo checkout totals synchronized; verify interactions and layout.
+- [x] Match the second uploaded styling video more closely across the bakery scene.
+- [x] Expand the menu to 18+ distinct image-backed pastries across four filters.
+- [x] Organize box pieces, support removal and capacity feedback, and apply toppings to individual treats.
+- [x] Keep register and demo checkout totals synchronized; verify interactions and layout.
